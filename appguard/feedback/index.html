@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beta Feedback — AppGuard</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --input-bg: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --accent: #1a73e8;
+      --accent-hover: #1558b0;
+      --callout: #eef4ff;
+      --success: #1a7f37;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --input-bg: #0d1117;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #58a6ff;
+        --accent-hover: #79b8ff;
+        --callout: #162235;
+        --success: #3fb950;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+    h1 { margin: 0 0 0.35rem; font-size: 1.75rem; }
+    .subtitle { margin-top: 0; color: var(--muted); }
+    .callout {
+      background: var(--callout);
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      margin: 1.25rem 0 1.5rem;
+      font-size: 0.95rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin: 1rem 0 0.35rem;
+    }
+    .hint {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--input-bg);
+      color: var(--text);
+      font: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.85rem;
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 400;
+      margin: 0;
+      cursor: pointer;
+    }
+    .check-label input { width: auto; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+    button {
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    @media (prefers-color-scheme: dark) {
+      .btn-primary { color: #0d1117; }
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    #status {
+      margin-top: 0.85rem;
+      font-size: 0.9rem;
+      color: var(--success);
+      min-height: 1.3em;
+    }
+    .privacy-note {
+      margin-top: 1.5rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>AppGuard — Closed Testing Feedback</h1>
+    <p class="subtitle">Thanks for testing AppGuard! Report bugs, odd lock behavior, or suggestions below.</p>
+
+    <div class="callout">
+      <strong>Direct email option:</strong> You can also email us anytime at
+      <a href="mailto:starboy.apps@gmail.com?subject=%5BAppGuard%20Beta%5D%20Feedback">starboy.apps@gmail.com</a>.
+    </div>
+
+    <form id="feedback-form">
+      <div class="row">
+        <div>
+          <label for="category">Feedback Type</label>
+          <select id="category">
+            <option value="Bug Report">Bug Report</option>
+            <option value="Lock / Biometric Issue">Lock / Biometric Issue</option>
+            <option value="Feature Suggestion">Feature Suggestion</option>
+            <option value="UI / Translation">UI / Translation</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="appVersion">App Version <span class="hint">(optional)</span></label>
+          <input id="appVersion" type="text" placeholder="e.g. 1.0" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="device">Phone Model</label>
+          <input id="device" type="text" placeholder="e.g. Pixel 7, Moto Edge 20" />
+        </div>
+        <div>
+          <label for="androidVersion">Android Version</label>
+          <input id="androidVersion" type="text" placeholder="e.g. Android 15 / 16 / 17" />
+        </div>
+      </div>
+
+      <label for="affectedApp">Affected App <span class="hint">(optional)</span></label>
+      <input id="affectedApp" type="text" placeholder="e.g. WhatsApp, Gmail, Settings" />
+
+      <label>Settings Enabled <span class="hint">(optional)</span></label>
+      <div class="checks">
+        <label class="check-label"><input type="checkbox" id="a11yOn" /> Accessibility Service</label>
+        <label class="check-label"><input type="checkbox" id="preventUninstallOn" /> Prevent Uninstall</label>
+        <label class="check-label"><input type="checkbox" id="proOn" /> Pro (Ad-Free)</label>
+      </div>
+
+      <label for="details">What happened / Suggestion *</label>
+      <textarea id="details" required placeholder="Describe what happened or what you'd like to see improved."></textarea>
+
+      <label for="steps">Steps to Reproduce <span class="hint">(optional, helpful for bugs)</span></label>
+      <textarea id="steps" placeholder="1. Open protected app&#10;2. ..."></textarea>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Send Feedback via Email</button>
+        <button type="button" id="copy-btn" class="btn-secondary">Copy Report</button>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <p class="privacy-note">
+      <strong>Privacy note:</strong> This static page does not store or upload your input to any server. Clicking
+      <em>Send Feedback via Email</em> opens your own email app with the details pre-filled so you can review before sending.
+    </p>
+
+    <footer>
+      <a href="../">&larr; AppGuard Privacy Policy</a> &middot;
+      <a href="../../">All Starboy Apps Notices</a>
+    </footer>
+  </main>
+
+  <script>
+    const RECIPIENT = "starboy.apps@gmail.com";
+    const form = document.getElementById("feedback-form");
+    const copyBtn = document.getElementById("copy-btn");
+    const statusEl = document.getElementById("status");
+
+    function buildReport() {
+      const category = document.getElementById("category").value;
+      const appVersion = document.getElementById("appVersion").value.trim() || "Not specified";
+      const device = document.getElementById("device").value.trim() || "Not specified";
+      const androidVersion = document.getElementById("androidVersion").value.trim() || "Not specified";
+      const affectedApp = document.getElementById("affectedApp").value.trim() || "Not specified";
+      const details = document.getElementById("details").value.trim();
+      const steps = document.getElementById("steps").value.trim() || "Not specified";
+
+      const flags = [];
+      if (document.getElementById("a11yOn").checked) flags.push("Accessibility Service");
+      if (document.getElementById("preventUninstallOn").checked) flags.push("Prevent Uninstall");
+      if (document.getElementById("proOn").checked) flags.push("Pro");
+
+      const subject = `[AppGuard Beta] ${category}`;
+      const body = [
+        `Type: ${category}`,
+        `App Version: ${appVersion}`,
+        `Device: ${device}`,
+        `Android Version: ${androidVersion}`,
+        `Affected App: ${affectedApp}`,
+        `Enabled Settings: ${flags.length ? flags.join(", ") : "None selected"}`,
+        "",
+        "Details:",
+        details,
+        "",
+        "Steps to Reproduce:",
+        steps
+      ].join("\n");
+
+      return { subject, body };
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const { subject, body } = buildReport();
+      const mailto = `mailto:${RECIPIENT}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.location.href = mailto;
+      statusEl.textContent = "Opening your email app with the report pre-filled.";
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const detailsEl = document.getElementById("details");
+      if (!detailsEl.value.trim()) {
+        detailsEl.focus();
+        statusEl.textContent = "Please enter a brief description before copying.";
+        return;
+      }
+      const { subject, body } = buildReport();
+      const text = `${subject}\n\n${body}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        statusEl.textContent = "Report copied to clipboard.";
+      } catch {
+        statusEl.textContent = "Could not access clipboard automatically. Please use Send Feedback via Email.";
+      }
+    });
+  </script>
+</body>
+</html>
